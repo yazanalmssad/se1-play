@@ -13,7 +13,7 @@
  * @version <code style=color:green>{@value application.package_info#Version}</code>
  * @author <code style=color:blue>{@value application.package_info#Author}</code>
  */
-module se1.play {
+module se1.play { 
 
     /*
      * Make package {@code application} accessible to other modules at compile
@@ -24,8 +24,8 @@ module se1.play {
     /* Open package to JUnit test runner. */
     opens application;
 
-    /*
+    /* 
      * External module required by this module (JUnit-5 module for JUnit testing).
      */
-    //requires org.junit.jupiter.api;
+    requires org.junit.jupiter.api;
 }
