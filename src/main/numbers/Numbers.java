@@ -1,9 +1,8 @@
 package numbers;
 
+import application.Runner;
 import java.util.List;
 import java.util.Set;
-
-import application.Runner;
 
 /**
  * Public interface with functions for the <i>"b1-numbers"</i> assignment.
@@ -98,9 +97,8 @@ public interface Numbers {
      * @return instance of the {@link Numbers} interface
      */
     static Numbers getInstance() {
-        throw new UnsupportedOperationException("Unimplemented method 'getInstance()' "
-            + "in interface 'Numbers'. Create an implementation class and return.");
-    }
+    return NumbersImpl.getInstance();
+}
 
     /**
      * Factory method that creates an instance of the {@link Runner} interface.
