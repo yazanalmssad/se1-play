@@ -1,2 +1,0 @@
-Main-Class: application.Application
-Class-Path: resources 
