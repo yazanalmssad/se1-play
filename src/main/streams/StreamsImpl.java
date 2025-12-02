@@ -108,8 +108,17 @@ public class StreamsImpl implements Streams {
 
     @Override
     public List<String> sortedNamesByLength(List<String> names) {
-        // TODO: Implementieren
-        return List.of();
+        // Parameter validieren
+        if (names == null) {
+            throw new IllegalArgumentException("names argument is null.");
+        }
+
+        // Sortieren: zuerst nach Länge, dann alphabetisch bei gleicher Länge
+        return names.stream()
+                .sorted(Comparator
+                        .comparingInt(String::length) // Primär: Länge
+                        .thenComparing(Comparator.naturalOrder())) // Sekundär: alphabetisch
+                .collect(Collectors.toList());
     }
 
     @Override
