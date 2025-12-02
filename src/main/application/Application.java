@@ -1,6 +1,7 @@
 package application;
 
 import numbers.Numbers;
+import streams.Streams;
 
 /**
  * Application class with a {@code main()} - function that parses command line
@@ -20,12 +21,16 @@ public class Application {
         var greeting = String.format(module==null? "%s, se1-play" : "%s, %s (modular)", "Hello", module);
         System.out.println(greeting);
 
-        // java.util.Arrays.stream(args)
-        //     .map(arg -> String.format(" - arg: %s", arg))
-        //     .forEach(System.out::println);
-        // 
+        // Beide Instanzen erstellen
         Numbers numbers = Numbers.getInstance();
-        Runner runner = Numbers.createRunner(numbers);
-        runner.run(args);
+        Streams streams = Streams.getInstance();
+        
+        // Beide Runner erstellen
+        Runner numbersRunner = Numbers.createRunner(numbers);
+        Runner streamsRunner = Streams.createRunner(streams);
+        
+        // Beide ausführen
+        numbersRunner.run(args);
+        streamsRunner.run(args);
     }
 }
