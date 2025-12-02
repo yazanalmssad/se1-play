@@ -136,7 +136,16 @@ public class StreamsImpl implements Streams {
 
     @Override
     public List<Order> sortOrdersByValue(List<Order> orders) {
-        // TODO: Implementieren
-        return List.of();
+        // Parameter validieren
+        if (orders == null) {
+            throw new IllegalArgumentException("orders argument is null.");
+        }
+
+        // Nach Bestellwert sortieren (höchster zuerst = absteigend)
+        return orders.stream()
+                .sorted(Comparator
+                        .comparingLong((Order order) -> order.units() * order.unitPrice())
+                        .reversed()) // .reversed() für absteigende Sortierung
+                .collect(Collectors.toList());
     }
 }
