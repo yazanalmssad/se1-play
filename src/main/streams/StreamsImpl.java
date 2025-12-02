@@ -90,8 +90,20 @@ public class StreamsImpl implements Streams {
 
     @Override
     public List<String> sortedNames(List<String> names, int limit) {
-        // TODO: Implementieren
-        return List.of();
+        // Parameter validieren - EXAKT wie in Tests erwartet
+        if (names == null) {
+            throw new IllegalArgumentException("names argument is null.");
+        }
+        if (limit < 0) {
+            throw new IllegalArgumentException(
+                    String.format("limit argument is negative: %d.", limit));
+        }
+
+        // Alphabetisch sortieren und auf limit begrenzen
+        return names.stream()
+                .sorted() // Natural order (alphabetisch)
+                .limit(limit) // Auf Anzahl limit begrenzen
+                .collect(Collectors.toList());
     }
 
     @Override
