@@ -123,8 +123,15 @@ public class StreamsImpl implements Streams {
 
     @Override
     public long calculateOrderValue(List<Order> orders) {
-        // TODO: Implementieren
-        return 0L;
+        // Parameter validieren
+        if (orders == null) {
+            throw new IllegalArgumentException("orders argument is null.");
+        }
+
+        // Gesamtwert berechnen: Einheiten × Stückpreis für jede Bestellung
+        return orders.stream()
+                .mapToLong(order -> order.units() * order.unitPrice())
+                .sum();
     }
 
     @Override
