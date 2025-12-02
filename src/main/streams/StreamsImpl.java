@@ -4,20 +4,22 @@ import java.util.*;
 import java.util.stream.Stream;
 
 public class StreamsImpl implements Streams {
-    
+
     private final Random random = new Random();
 
     @Override
     public Stream<Integer> tenRandomNumbers() {
         // Erste Implementierung - wir werden sie gleich verbessern
         return Stream.generate(() -> random.nextInt(1000))
-                    .limit(10);
+                .limit(10);
     }
 
     @Override
     public Stream<Integer> tenEvenRandomNumbers() {
-        // TODO: Implementieren
-        return Stream.empty();
+        return random.ints(0, 1000) // Unendlicher Stream von Ints [0, 1000)
+                .filter(n -> n % 2 == 0) // Nur gerade Zahlen
+                .limit(10) // Auf 10 begrenzen
+                .boxed(); // IntStream → Stream<Integer>
     }
 
     @Override
