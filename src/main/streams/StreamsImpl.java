@@ -2,6 +2,7 @@ package streams;
 
 import java.util.*;
 import java.util.function.Function;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -70,8 +71,21 @@ public class StreamsImpl implements Streams {
 
     @Override
     public List<String> filteredNames(List<String> names, String regex) {
-        // TODO: Implementieren
-        return List.of();
+        // Parameter validieren
+        if (names == null || regex == null) {
+            throw new IllegalArgumentException("names or regex argument is null.");
+        }
+        if (regex.isEmpty()) {
+            throw new IllegalArgumentException("regex must not be empty");
+        }
+
+        // Pattern kompilieren
+        Pattern pattern = Pattern.compile(regex);
+
+        // Filtern
+        return names.stream()
+                .filter(name -> pattern.matcher(name).find())
+                .collect(Collectors.toList());
     }
 
     @Override
