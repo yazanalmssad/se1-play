@@ -1,6 +1,8 @@
 package streams;
 
 import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 public class StreamsImpl implements Streams {
@@ -24,14 +26,46 @@ public class StreamsImpl implements Streams {
 
     @Override
     public Stream<Integer> tenSortedEvenRandomNumbers() {
-        // TODO: Implementieren
-        return Stream.empty();
+        return random.ints(0, 1000) // Unendlicher Stream [0, 1000)
+                .filter(n -> n % 2 == 0) // Nur gerade Zahlen
+                .distinct() // Keine Duplikate
+                .limit(10) // Auf 10 begrenzen
+                .sorted() // Aufsteigend sortieren
+                .boxed(); // IntStream → Stream<Integer>
     }
 
     @Override
     public List<Integer> filteredNumbers(String filter, int limit) {
-        // TODO: Implementieren
-        return List.of();
+        // 1. Parameter validieren
+        if (filter == null || filter.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    String.format("filter null, empty or unknown: \"%s\"", filter));
+        }
+
+        if (limit < 0) {
+            throw new IllegalArgumentException(
+                    String.format("negative limit: %d", limit));
+        }
+
+        // 2. Filter-Funktion holen
+        Function<Integer, Boolean> filterFunction = filterFunctions.get(filter);
+        if (filterFunction == null) {
+            throw new IllegalArgumentException(
+                    String.format("filter null, empty or unknown: \"%s\"", filter));
+        }
+
+        // 3. Stream mit distinct() für prime3
+        Stream<Integer> stream = random.ints(0, 1000)
+                .boxed()
+                .filter(filterFunction::apply);
+
+        // Für prime3 distinct() hinzufügen (sonst bekommen wir Duplikate)
+        if ("prime3".equals(filter)) {
+            stream = stream.distinct();
+        }
+
+        return stream.limit(limit)
+                .collect(Collectors.toList());
     }
 
     @Override
